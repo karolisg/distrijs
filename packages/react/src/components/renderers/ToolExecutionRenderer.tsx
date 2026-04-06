@@ -536,7 +536,9 @@ export const ToolExecutionRenderer: React.FC<ToolExecutionRendererProps> = ({
         // Interactive tools (ask_follow_up, confirm, input, approval_*)
         const toolNameLower = toolCall.tool_name.toLowerCase();
         const isInteractive = toolNameLower === 'ask_follow_up' || toolNameLower === 'confirm' ||
-          toolNameLower === 'input' || toolNameLower.startsWith('approval_');
+          toolNameLower === 'input' || toolNameLower.startsWith('approval_') ||
+          toolNameLower === 'render_card' || toolNameLower === 'render_table' ||
+          toolNameLower === 'render_gallery';
 
         if (isInteractive) {
           const toolCallPayload: ToolCall = {

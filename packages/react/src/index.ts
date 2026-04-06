@@ -19,6 +19,7 @@ export * from './components/ThemeToggle';
 export * from './components/Toast';
 export * from './components/AuthLoading';
 export * from './components/AskFollowUp';
+export * from './components/structured';
 export * from './components/ContextIndicator';
 
 // Provider exports
