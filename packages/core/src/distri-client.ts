@@ -1302,13 +1302,17 @@ export class DistriClient {
    * Ensure access token is valid, refreshing if necessary.
    * Call this before starting operations (e.g. sending messages) to
    * proactively refresh an expiring token instead of failing mid-request.
+   *
+   * When there is no token and no refresh path (typical OSS / self-hosted),
+   * this is a no-op so requests can proceed without `Authorization`; the
+   * server decides whether auth is required (cloud returns 401).
    */
   async ensureAccessToken(): Promise<void> {
     if (!this.accessToken || this.isTokenExpiring(this.accessToken)) {
       if (this.refreshToken || this.onTokenRefresh) {
         await this.refreshTokens();
       } else if (!this.accessToken) {
-        throw new ApiError('No access token available', 401);
+        return;
       } else {
         throw new ApiError('Access token expired and no refresh mechanism available', 401);
       }

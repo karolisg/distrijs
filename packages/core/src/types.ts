@@ -906,7 +906,8 @@ export interface DistriClientConfig {
   onTokenRefresh?: () => Promise<string | null>;
 
   /**
-   * Access token for bearer auth (optional)
+   * Access token for bearer auth (optional).
+   * Omit for OSS / self-hosted servers that do not validate JWTs on the API.
    */
   accessToken?: string;
 
